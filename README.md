@@ -40,3 +40,9 @@ Run the notebook cells in order from the repository directory. Refer to the note
 ## Author
 
 [Kotha Vamshidhar Reddy](https://github.com/Vamshi-Reddy-16) · CSE (AI & ML)
+
+## Standalone transaction analytics
+
+Run `python sales_report.py retail_sales_dataset.csv` to validate transaction IDs, quantities and exact line totals and emit monthly and category summaries. Revenue is serialized as a decimal string to preserve precision. `customer_summary.customer_rfm` calculates recency, transaction frequency and spend using an explicit observation cutoff.
+
+Run `python -m unittest test_sales_extensions -v`; original notebook remains unchanged.
