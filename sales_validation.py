@@ -8,10 +8,15 @@ def load_transactions(path):
     rows, seen = [], set()
     with open(path,encoding="utf-8-sig",newline="") as source:
         reader=csv.DictReader(source)
-        if not required.issubset(reader.fieldnames or []):
+        fields = reader.fieldnames or []
+        if not required.issubset(fields):
             raise ValueError("Required transaction columns are missing")
+        if any(not field.strip() for field in fields) or len({f.strip() for f in fields}) != len(fields):
+            raise ValueError("Require unique nonempty column names")
         for line,row in enumerate(reader,2):
             try:
+                if None in row or any(row[field] is None for field in fields):
+                    raise ValueError("CSV row width mismatch")
                 tid, customer, category = (row[key].strip() for key in ("Transaction ID","Customer ID","Product Category"))
                 day=date.fromisoformat(row["Date"])
                 qty=int(row["Quantity"])

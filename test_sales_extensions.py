@@ -17,6 +17,10 @@ class SalesTests(unittest.TestCase):
     def test_reconciliation(self):
         with self.assertRaises(ValueError):
             self.load("1,2024-01-01,A,Books,2,5,9\n")
+    def test_width(self):
+        for row in ("1,2024-01-01,A,Books,2,5,10,extra\n", "1,2024-01-01,A,Books,2,5\n"):
+            with self.assertRaisesRegex(ValueError, "row width"):
+                self.load(row)
     def test_duplicate(self):
         line="1,2024-01-01,A,Books,2,5,10\n"
         with self.assertRaises(ValueError):
