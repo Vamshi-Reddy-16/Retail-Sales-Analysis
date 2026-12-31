@@ -46,3 +46,5 @@ Run the notebook cells in order from the repository directory. Refer to the note
 Run `python sales_report.py retail_sales_dataset.csv` to validate transaction IDs, quantities and exact line totals and emit monthly and category summaries. Revenue is serialized as a decimal string to preserve precision. `customer_summary.customer_rfm` calculates recency, transaction frequency and spend using an explicit observation cutoff.
 
 Run `python -m unittest test_sales_extensions -v`; original notebook remains unchanged.
+
+The JSON sales report (`python sales_report.py retail_sales_dataset.csv`) includes month-over-month growth as a fraction; a missing or zero prior month yields null, and monetary values are exact decimal strings. Run `python customer_report.py retail_sales_dataset.csv --as-of 2023-12-31` for customer RFM at an explicit inclusive cutoff, excluding future transactions.
