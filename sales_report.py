@@ -3,6 +3,7 @@ import argparse
 import json
 from sales_validation import load_transactions
 from sales_aggregates import summarize
+from monthly_growth import monthly_growth
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -12,7 +13,7 @@ def main():
         rows=load_transactions(args.csv)
     except (OSError,ValueError) as error:
         parser.error(str(error))
-    print(json.dumps({"transaction_count":len(rows),"monthly":summarize(rows),"categories":summarize(rows,"category")},default=str,indent=2))
+    print(json.dumps({"transaction_count":len(rows),"monthly":monthly_growth(rows),"categories":summarize(rows,"category")},default=str,indent=2))
 
 if __name__=="__main__":
     main()
